@@ -1,0 +1,892 @@
+/* ==============================
+   SnapLink — Global Styles
+   ============================== */
+
+/* Reset & Base */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary-red: #FF3B3B;
+  --secondary-red: #C1121F;
+  --bg: #111111;
+  --card-surface: #1A1A1A;
+  --border: #2B2B2B;
+  --text-primary: #FFFFFF;
+  --text-secondary: #B3B3B3;
+  --radius: 12px;
+  --radius-sm: 8px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  min-height: 100dvh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+/* ==============================
+   Header
+   ============================== */
+.header {
+  text-align: center;
+  padding: calc(2rem + var(--safe-top)) 1rem 1rem;
+}
+
+.header__title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--primary-red);
+  letter-spacing: -0.5px;
+}
+
+.header__tagline {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+
+/* ==============================
+   Search
+   ============================== */
+.search-section {
+  padding: 0.75rem 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.search-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  color: var(--text-secondary);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.5rem;
+  background: var(--card-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.search-input:focus {
+  border-color: var(--primary-red);
+}
+
+.search-input::placeholder {
+  color: var(--text-secondary);
+}
+
+.search-clear {
+  position: absolute;
+  right: 8px;
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 14px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.15s, transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.2s;
+}
+
+.search-clear:hover {
+  color: var(--text-primary);
+}
+
+.search-clear[hidden] {
+  display: flex !important;
+  opacity: 0;
+  transform: scale(0.5) rotate(-90deg);
+  pointer-events: none;
+}
+
+/* ==============================
+   Form
+   ============================== */
+.form-input {
+  padding: 0.75rem 1rem;
+  background: var(--card-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.form-input:focus {
+  border-color: var(--primary-red);
+}
+
+.form-input::placeholder {
+  color: var(--text-secondary);
+}
+
+/* Favorite Toggle */
+.favorite-toggle {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  user-select: none;
+  min-height: 44px;
+  padding: 0.25rem 0;
+}
+
+.favorite-toggle input {
+  display: none;
+}
+
+.favorite-toggle__label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  transition: color 0.2s;
+}
+
+.favorite-toggle__label svg {
+  stroke: var(--text-secondary);
+  transition: stroke 0.2s, fill 0.2s;
+}
+
+.favorite-toggle input:checked + .favorite-toggle__label {
+  color: var(--primary-red);
+}
+
+.favorite-toggle input:checked + .favorite-toggle__label svg {
+  stroke: var(--primary-red);
+  fill: var(--primary-red);
+}
+
+/* Form Actions */
+.form-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Submit Button */
+.form-btn {
+  flex: 1;
+  padding: 0.75rem;
+  background: var(--primary-red);
+  color: #fff;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+  position: relative;
+  overflow: hidden;
+}
+
+.form-btn:hover {
+  background: var(--secondary-red);
+}
+
+.form-btn:active {
+  transform: scale(0.98);
+}
+
+.form-btn--cancel {
+  flex: 0 0 auto;
+  background: var(--border);
+  color: var(--text-primary);
+}
+
+.form-btn--cancel:hover {
+  background: #3a3a3a;
+}
+
+.form-btn[hidden] {
+  display: none;
+}
+
+/* ==============================
+   Links List
+   ============================== */
+.links-section {
+  padding: 0 1rem 5rem;
+  max-width: 600px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.links-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.link-card {
+  position: relative;
+  border-radius: var(--radius);
+  background: transparent;
+  border: 1px solid var(--border);
+  z-index: 1;
+  overflow: hidden;
+  animation: slideInCard 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+}
+
+.link-card.is-active {
+  z-index: 1000;
+  overflow: visible;
+}
+
+@keyframes slideInCard {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Favorite background for swipe-right */
+.link-card__fav-bg {
+  position: absolute;
+  inset: 0;
+  background: #f59e0b;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 1.25rem;
+  color: white;
+  opacity: 0;
+  transition: opacity 0.2s;
+  z-index: 0;
+}
+
+.link-card.fav-revealed .link-card__fav-bg {
+  opacity: 1;
+}
+
+.link-card__delete-bg {
+  position: absolute;
+  inset: 0;
+  background: var(--primary-red);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 1.25rem;
+  color: white;
+  opacity: 0;
+  transition: opacity 0.2s;
+  z-index: 0;
+}
+
+.link-card.swipe-revealed .link-card__delete-bg {
+  opacity: 1;
+}
+
+.link-card__content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem;
+  background: var(--card-surface);
+  border-radius: inherit;
+  touch-action: pan-y;
+  will-change: transform;
+}
+
+.link-card__content:active {
+  background: rgba(38, 38, 38, 0.95);
+}
+
+.link-card.is-swiping .link-card__content {
+  transition: none;
+}
+
+.link-card__favicon {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  flex-shrink: 0;
+  background: #222;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.link-card__favicon img {
+  width: 28px;
+  height: 28px;
+  border-radius: 4px;
+}
+
+.link-card__favicon .globe-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--text-secondary);
+}
+
+.link-card__info {
+  flex: 1;
+  min-width: 0;
+}
+
+.link-card__username {
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.link-card__username.is-favorite::before {
+  content: '\2605 ';
+  color: var(--primary-red);
+}
+
+.link-card__url {
+  font-size: 0.8125rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Card Actions */
+.link-card__actions {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+/* Dots button */
+.btn-more {
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, color 0.15s, transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-more:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+}
+
+.btn-more:active {
+  transform: scale(0.92);
+}
+
+.btn-more svg {
+  transition: opacity 0.15s;
+}
+
+/* Dropdown menu */
+.link-card__menu {
+  position: absolute;
+  min-width: 150px;
+  background: var(--card-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.3rem;
+  z-index: 100;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  animation: menuFadeIn 0.15s ease;
+}
+
+.link-card__menu[hidden] {
+  display: none;
+}
+
+@keyframes menuFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Menu items */
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.75rem 0.65rem;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.12s;
+  text-align: left;
+  position: relative;
+  overflow: hidden;
+}
+
+.menu-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.menu-item svg {
+  flex-shrink: 0;
+  color: var(--text-secondary);
+  transition: color 0.12s;
+}
+
+.menu-item:hover svg {
+  color: var(--text-primary);
+}
+
+.menu-item--delete {
+  color: #ff4444;
+}
+
+.menu-item--delete svg {
+  color: #ff4444;
+}
+
+.menu-item--delete:hover {
+  background: rgba(255, 68, 68, 0.1);
+}
+
+/* Empty State */
+.empty-state {
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.empty-icon {
+  color: var(--border);
+  margin-bottom: 1rem;
+}
+
+.empty-text {
+  color: var(--text-primary);
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.empty-hint {
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+}
+
+/* ==============================
+   Pull to Refresh
+   ============================== */
+.pull-indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 0;
+  overflow: hidden;
+  transition: height 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  color: var(--text-secondary);
+}
+
+.pull-indicator.is-pulling {
+  height: 60px;
+}
+
+.pull-indicator.is-refreshing .pull-spinner {
+  animation: spin 0.8s linear infinite;
+}
+
+.pull-spinner {
+  transition: transform 0.15s;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ==============================
+   Toast
+   ============================== */
+.toast-container {
+  position: fixed;
+  bottom: calc(5rem + var(--safe-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: center;
+  pointer-events: none;
+}
+
+.toast {
+  padding: 0.6rem 1.2rem;
+  background: var(--primary-red);
+  color: #fff;
+  border-radius: 10px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  animation: toastIn 0.3s ease, toastOut 0.3s ease 1.7s forwards;
+  pointer-events: auto;
+  box-shadow: 0 4px 12px rgba(255, 59, 59, 0.3);
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes toastOut {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(12px); }
+}
+
+/* ==============================
+   Modal
+   ============================== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  padding: 1rem;
+  animation: overlayIn 0.2s ease;
+}
+
+.modal-overlay[hidden] {
+  display: none;
+}
+
+.modal {
+  background: var(--card-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  max-width: 320px;
+  width: 100%;
+  text-align: center;
+  animation: modalPop 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes modalPop {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.modal__text {
+  font-size: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.modal__actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.modal-btn {
+  padding: 0.75rem 1.25rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.1s;
+  position: relative;
+  overflow: hidden;
+}
+
+.modal-btn:active {
+  transform: scale(0.97);
+}
+
+.modal-btn--cancel {
+  background: var(--border);
+  color: var(--text-primary);
+}
+
+.modal-btn--cancel:hover {
+  background: #3a3a3a;
+}
+
+.modal-btn--danger {
+  background: var(--primary-red);
+  color: #fff;
+}
+
+.modal-btn--danger:hover {
+  background: var(--secondary-red);
+}
+
+/* ==============================
+   FAB — Floating Action Button
+   ============================== */
+.fab {
+  position: fixed;
+  bottom: calc(1.5rem + var(--safe-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.75rem 2rem;
+  border: none;
+  border-radius: 10px;
+  background: var(--primary-red);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(255, 59, 59, 0.35);
+  text-decoration: none;
+  transition: transform 0.2s, box-shadow 0.2s;
+  z-index: 100;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.fab:hover {
+  transform: translateX(-50%) scale(1.06);
+  box-shadow: 0 6px 24px rgba(255, 59, 59, 0.5);
+}
+
+.fab:active {
+  transform: translateX(-50%) scale(0.97);
+}
+
+/* ==============================
+   Bottom Sheet (Add Link Modal)
+   ============================== */
+.sheet-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  z-index: 500;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: overlayIn 0.2s ease;
+}
+
+.sheet-overlay[hidden] {
+  display: none;
+}
+
+.sheet-overlay--closing {
+  animation: overlayOut 0.25s ease forwards;
+}
+
+@keyframes overlayIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes overlayOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.sheet {
+  width: 100%;
+  max-width: 480px;
+  max-height: 85dvh;
+  background: var(--card-surface);
+  border-radius: 20px 20px 0 0;
+  padding: 0.75rem 1.25rem calc(1.75rem + var(--safe-bottom));
+  animation: sheetSlideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.sheet--closing {
+  animation: sheetSlideDown 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes sheetSlideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes sheetSlideDown {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+.sheet__handle {
+  width: 36px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 0.75rem;
+  cursor: grab;
+  border-radius: 12px;
+}
+
+.sheet__handle::after {
+  content: '';
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.sheet__title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 1.25rem;
+  color: var(--text-primary);
+}
+
+.sheet__form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  animation: fadeIn 0.3s ease 0.15s backwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.sheet__actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+/* ==============================
+   Touch Ripple Effect
+   ============================== */
+.ripple-host {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.15);
+  transform: scale(0);
+  animation: rippleAnim 0.6s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes rippleAnim {
+  to {
+    transform: scale(4);
+    opacity: 0;
+  }
+}
+
+/* ==============================
+   Header — Back Button (Add Page)
+   ============================== */
+.header__row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  padding: 0;
+}
+
+.header__back {
+  position: absolute;
+  left: 1rem;
+  color: var(--text-secondary);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-sm);
+  transition: background 0.15s, color 0.15s;
+}
+
+.header__back:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+}
+
+/* ==============================
+   Responsive — Tablet+
+   ============================== */
+@media (min-width: 768px) {
+  .header {
+    padding: calc(3rem + var(--safe-top)) 1rem 1.5rem;
+  }
+
+  .header__title {
+    font-size: 2.25rem;
+  }
+
+  .form-section {
+    padding: 0.5rem 1rem 1.5rem;
+  }
+
+  .links-section {
+    padding: 0 1rem 5rem;
+  }
+}
+
+/* ==============================
+   Responsive — Desktop
+   ============================== */
+@media (min-width: 1024px) {
+  body {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+}
