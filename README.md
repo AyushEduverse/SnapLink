@@ -11,7 +11,7 @@
     <img src="https://img.shields.io/badge/Live_Demo-🌐-brightgreen?style=for-the-badge" alt="Live Demo">
   </a>
   <a href="https://github.com/AyushEduverse/SnapLink">
-    <img src="https://img.shields.io/badge/GitHub-Repository-black?style=for-the-badge&logo=github" alt="GitHub Repo">
+    <img src="https://img.shields.io/badge/View_Repository-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Repo">
   </a>
 </p>
 
