@@ -7,10 +7,10 @@
 ### Your Personal Link Vault
 
 <p align="center">
-  <a href="https://ayusheduverse.github.io/SnapLink/">
+  <a href="https://aayushguptadev11.github.io/SnapLink/">
     <img src="https://img.shields.io/badge/Live_Demo-🌐-brightgreen?style=for-the-badge" alt="Live Demo">
   </a>
-  <a href="https://github.com/AyushEduverse/SnapLink">
+  <a href="https://github.com/aayushguptadev11/SnapLink">
     <img src="https://img.shields.io/badge/View_Repository-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub Repo">
   </a>
 </p>
@@ -22,7 +22,7 @@
 </p>
 
 <p align="center">
-  <a href="https://ayusheduverse.github.io/SnapLink/">🌐 Live Demo</a> •
+  <a href="https://aayushguptadev11.github.io/SnapLink/">🌐 Live Demo</a> •
   <a href="#-features">Features</a> •
   <a href="#-quick-start">Quick Start</a> •
   <a href="#-project-structure">Structure</a> •
@@ -56,7 +56,7 @@ No installation needed. Just open `index.html` in your browser!
 
 ```bash
 # Clone the repository
-git clone https://github.com/AyushEduverse/SnapLink.git
+git clone https://github.com/aayushguptadev11/SnapLink.git
 
 # Navigate into the project
 cd SnapLink
